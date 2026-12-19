@@ -16,11 +16,15 @@ public class BookRequest {
     private String title;
 
     @NotBlank(message = " author không đươc bỏ trống ")
-    @Size(max = 100, message = "tên author")
+    @Size(max = 200, message = "tên author quá dài ")
     private String author;
+
+    @NotBlank(message ="phải có nhà suất bản")
+    @Size(max = 400)
+    private String publisher ;
 
     @NotNull(message = "phải có năm xuất bản ")
     @Max(2026)
     @Min(1444)
-    private int publishYear;
+    private Integer publishYear;
 }

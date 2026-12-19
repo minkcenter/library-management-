@@ -2,16 +2,27 @@ package com.example.library.library.controller;
 
 import com.example.library.library.DTO.BookRequest;
 import com.example.library.library.entity.Book;
+import com.example.library.library.service.BookService;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
+import org.w3c.dom.stylesheets.LinkStyle;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/books")
 public class BookController {
-    @GetMapping("/test")
-    public String test(){
-        return "ok";
+    private final BookService bookService;
+
+    public BookController(BookService bookService) {
+        this.bookService = bookService;
     }
+
+    @GetMapping
+    public List<Book> getAllBook(){
+        return bookService.getAllBooks();
+    }
+
     @GetMapping("/demo")
     public Book getBook(){
 
@@ -22,9 +33,14 @@ public class BookController {
         book1.setPublishYear(2026);
         return book1;
     }
+    @GetMapping("/{isbn}")
+    public Book getBookBYIsbn(@PathVariable String isbn){
+        return bookService.getBookByIsbn(isbn);
+    }
+
     @PostMapping
-    public String createBook(@Valid @RequestBody BookRequest request){
-        return "hợp lệ ";
+    public Book createBook(@Valid @RequestBody BookRequest request){
+        return bookService.createBook(request);
     }
 
 }
