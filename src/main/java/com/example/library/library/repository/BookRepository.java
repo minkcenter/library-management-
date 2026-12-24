@@ -6,8 +6,14 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import java.util.List;
+import java.util.Optional;
 
-public interface BookRepository extends JpaRepository<Book,String > {
+public interface BookRepository extends JpaRepository<Book, Long> {
+
+    Optional<Book> findByIsbn(String isbn);
+
+    boolean existsByIsbn(String isbn);
+
     @Query("""
         SELECT b FROM Book b
         WHERE (:title IS NULL OR LOWER(b.title) LIKE LOWER(CONCAT('%', :title, '%')))
@@ -21,6 +27,4 @@ public interface BookRepository extends JpaRepository<Book,String > {
             @Param("publishYear") Integer publishYear,
             @Param("publisher") String publisher
     );
-
-
 }
