@@ -1,4 +1,4 @@
-package com.example.library.library.DTO;
+package com.example.library.library.DTO.Request;
 
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;

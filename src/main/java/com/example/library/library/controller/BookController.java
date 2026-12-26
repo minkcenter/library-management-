@@ -1,8 +1,8 @@
 package com.example.library.library.controller;
 
-import com.example.library.library.DTO.BookPatchRequest;
-import com.example.library.library.DTO.BookRequest;
-import com.example.library.library.DTO.BookUpdateRequest;
+import com.example.library.library.DTO.Request.BookPatchRequest;
+import com.example.library.library.DTO.Request.BookRequest;
+import com.example.library.library.DTO.Request.BookUpdateRequest;
 import com.example.library.library.entity.Book;
 import com.example.library.library.service.BookService;
 import jakarta.validation.Valid;
