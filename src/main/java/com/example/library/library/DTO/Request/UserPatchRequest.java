@@ -10,7 +10,6 @@ import java.time.LocalDate;
 public record UserPatchRequest(
 
         @Size(max = 50, message = "Username must not exceed 50 characters")
-
         String username,
 
         @Size(max = 100, message = "Full name must not exceed 100 characters")
